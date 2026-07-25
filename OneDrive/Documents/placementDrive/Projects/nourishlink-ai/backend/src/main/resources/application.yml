@@ -1,0 +1,66 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: nourishlink-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/nourishlink_db}
+    username: ${SPRING_DATASOURCE_USERNAME:nourishlink_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:nourishlink_secure_pass_2026}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:nourishlink_mq}
+    password: ${SPRING_RABBITMQ_PASSWORD:nourishlink_mq_pass_2026}
+
+jwt:
+  secret: ${JWT_SECRET:NourishLinkSuperSecretKeyForJWTAuthenticationSignatureGeneration2026MustBeAtLeast512BitsLongForHS512AlgorithmSecurity!}
+  expiration: 86400000 # 24 hours in ms
+  refresh-expiration: 604800000 # 7 days in ms
+
+ai-service:
+  url: ${AI_SERVICE_URL:http://localhost:8000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html

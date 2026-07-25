@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nourishlink-backend
+  labels:
+    app: nourishlink-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nourishlink-backend
+  template:
+    metadata:
+      labels:
+        app: nourishlink-backend
+    spec:
+      containers:
+        - name: backend
+          image: nourishlink/nourishlink-backend:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: nourishlink-secrets
+                  key: DB_URL
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1024Mi"
+              cpu: "500m"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nourishlink-backend-service
+spec:
+  type: ClusterIP
+  selector:
+    app: nourishlink-backend
+  ports:
+    - port: 8080
+      targetPort: 8080

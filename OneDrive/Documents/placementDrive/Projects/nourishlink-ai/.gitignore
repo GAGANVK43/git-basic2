@@ -1,0 +1,25 @@
+# Java Maven
+backend/target/
+backend/.mvn/
+backend/.classpath
+backend/.project
+backend/.settings/
+*.class
+
+# Next.js & Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# IDEs & OS
+.idea/
+.vscode/
+*.swp
+*.bak
+Thumbs.db
+.DS_Store
